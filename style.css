@@ -1,0 +1,91 @@
+/* styles.css */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4; /* Fondo claro por defecto */
+    color: #333; /* Texto oscuro por defecto */
+}
+
+/* Flexbox o Grid para el listado de productos */
+.catalogue-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Espacio entre productos */
+    justify-content: center;
+}
+
+.product-card {
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 100%; /* Por defecto, ocupa todo el ancho en móvil */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+/* Para tabletas (ancho min. de 600px) */
+@media (min-width: 600px) {
+    .product-card {
+        width: calc(50% - 30px); /* Dos columnas, descontando el gap */
+    }
+}
+
+/* Para escritorio (ancho min. de 1024px) */
+@media (min-width: 1024px) {
+    .product-card {
+        width: calc(33.333% - 20px); /* Tres columnas */
+    }
+    /* ... más ajustes de tipografía o espaciado para pantallas grandes */
+}
+
+/* Media Query para la orientación horizontal */
+@media (orientation: landscape) and (max-width: 900px) {
+    /* Ajustes específicos para teléfonos/tabletas en horizontal */
+    .product-card {
+        padding: 10px; /* Reducir padding */
+    }
+}
+
+/* Paleta de Alto Contraste (Fondo Oscuro/Texto Claro o viceversa) */
+.high-contrast-mode {
+    background-color: #000 !important; /* Fondo muy oscuro */
+    color: #FFFF00 !important; /* Texto muy brillante */
+}
+
+.high-contrast-mode .product-card {
+    background-color: #111 !important;
+    border-color: #FFF !important;
+}
+
+.high-contrast-mode button {
+    background-color: #FFF !important;
+    color: #000 !important;
+    border-color: #FFFF00 !important;
+}
+
+/* Paleta Apta para Daltónicos (Ej. Deutanopia: evitar el rojo/verde) */
+.daltonism-mode {
+    /* Usar colores con alto contraste de luminosidad y saturación, 
+       como azules, amarillos y tonos neutros. */
+    background-color: #F0F8FF; /* Azul claro */
+    color: #000080; /* Azul marino */
+}
+
+.daltonism-mode .product-card {
+    background-color: #ADD8E6; /* Azul cielo */
+    border-color: #000080;
+}
+
+.daltonism-mode button {
+    background-color: #FFD700; /* Amarillo/Dorado */
+    color: #000080;
+}
+
+/* Ajuste para las imágenes de producto */
+.product-card img {
+    width: 200px; 
+    max-width: 100%; 
+    height: auto; 
+    display: block;
+    margin: 0 auto 10px; 
+}
